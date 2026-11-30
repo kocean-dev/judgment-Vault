@@ -1,0 +1,17 @@
+# Contamination Quarantine (mandatory physical exclusion)
+_Quarantine/
+
+# Secrets & Environment Variables
+.env
+.env.*
+*.key
+*.pem
+
+# Obsidian noisy workspace state
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# OS & Sync noise
+.DS_Store
+Thumbs.db
+desktop.ini
