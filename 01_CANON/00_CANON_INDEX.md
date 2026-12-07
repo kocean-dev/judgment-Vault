@@ -1,20 +1,20 @@
-# 00. Canon Index (`01_CANON/` — 1등급 단일 정본 인덱스)
+# 00. Canon Index (`01_CANON/` — Tier-1 Living Canon SSOT)
 
-> **권한 등급**: `🛡️ 조건부 Read-Only` — 본 폴더의 모든 정본 문서는 인간이 확정한 **1등급 단일 진실 공급원(`SSOT`)**입니다.  
-> **프로젝트 캡슐화 규칙**: 각 독립 프로젝트는 `01_CANON/<프로젝트명>/` 하위 폴더로 자급자족 관리하며, 해당 프로젝트의 **1등급 정본 + 전용 결정 원장(`adr-<프로젝트명>.md`) + `archive/`**를 함께 둡니다. 완료·중단된 프로젝트는 폴더 통째로 `99_ARCHIVE/`로 이동합니다.  
-> **수정 절차**: AI는 정본 본문을 임의로 직접 덮어쓰지 않습니다. 반드시 **`03_WORKBENCH/_Drafts/` 초안 작성 → 인간 검토·명시 승인 → `adr-<프로젝트명>.md` 델타 기록 → 정본 반영** 순서를 거칩니다 *(단, `01_CANON/**/adr-*.md`는 2단계 선언 후 누적(Append-Only) 허용)*.
+> **Permission Tier**: `🛡️ Conditional Read-Only` — Every baseline document in this folder is a human-approved **Tier-1 Single Source of Truth (`SSOT`)**.  
+> **Project Encapsulation Rule**: Each independent project lives self-contained inside `01_CANON/<project-slug>/`, bundling its **Tier-1 baseline document + dedicated decision ledger (`adr-<project-slug>.md`) + `archive/`**. When finished or retired, move the entire project folder into `99_ARCHIVE/`.  
+> **Update Protocol**: AI must never overwrite baseline bodies directly. Always follow **`03_WORKBENCH/_Drafts/` draft → human review & explicit approval → delta entry in `adr-<project>.md` → Canon update** *(exception: `01_CANON/**/adr-*.md` allows Tier-2 Append-Only additions)*.
 
 ---
 
-## 현재 활성 프로젝트 목록
+## Active Projects
 
-| 번호 | 프로젝트 폴더 | 1등급 정본 | 전용 결정 원장 (`ADR`) | 상태 |
+| No. | Project Capsule | Tier-1 Baseline | Dedicated Decision Ledger (`ADR`) | Status |
 | :---: | :--- | :--- | :--- | :---: |
-| `01` | [`sample-project/`](./sample-project/) | [01_core-canon.md](./sample-project/01_core-canon.md) | [adr-sample-project.md](./sample-project/adr-sample-project.md) (`P1-001`) | 🌱 샘플 |
+| `01` | [`sample-project/`](./sample-project/) | [01_core-canon.md](./sample-project/01_core-canon.md) | [adr-sample-project.md](./sample-project/adr-sample-project.md) (`P1-001`) | 🌱 Sample |
 
 ---
 
-## 정본 수명주기 체크 (승격 전 3확인)
-1. `03_WORKBENCH/_Drafts/` 초안 상단의 `3b등급 AI 초안` 표기를 제거하고 근거 원천(`02_SOURCES/`)이나 결정 ID를 남겼는가?
-2. 기존 정본 및 `adr-<프로젝트명>.md`의 영구 기각 금지선(`Graveyard`)과 모순이 없는가?
-3. 프로젝트가 종료되거나 구버전 정본이 대체되면 삭제하지 않고 `[대체됨 → 신규 경로]` 배너를 남긴 뒤 `99_ARCHIVE/`로 옮겼는가?
+## Pre-Promotion Checklist (3 Checks Before Moving a Draft into Canon)
+1. Was the `Tier-3b AI Draft` banner removed and the source (`02_SOURCES/`) or decision ID recorded?
+2. Does the update stay consistent with existing Canon rules and the Rejection Graveyard in `adr-<project>.md`?
+3. When a project ends or a baseline is superseded, was it moved to `99_ARCHIVE/` with a `[Superseded → new path]` banner instead of being silently deleted?

@@ -1,10 +1,10 @@
-# `03_WORKBENCH/_Drafts/` — 3b등급 AI 자유 초안 작업대
+# `03_WORKBENCH/_Drafts/` — Tier-3b AI Free-Writing Draft Area
 
-> **권한 등급**: `✏️ AI 자유 쓰기 허용` — AI 에이전트가 초안 작성, 자료 요약, 대안 비교, 반증 검토를 마음껏 수행하는 작업 공간입니다.
+> **Permission Tier**: `✏️ AI Free-Writing Allowed` — The AI agent's open workbench for drafting, summarizing sources, comparing alternatives, and running counter-checks.
 
 ---
 
-## 운영 규칙
-1. **3b등급 출처 표기**: AI가 이곳에 생성하는 초안 상단에는 `> 출처 등급: 3b등급 AI 초안 (인간 승인 전)`을 표기해 1등급 정본(`01_CANON/`)과 혼동되지 않게 합니다.
-2. **정본 승격 경로**: 이곳의 초안을 인간이 검토해 채택하기로 결정하면, 해당 프로젝트의 `01_CANON/<프로젝트명>/adr-<프로젝트명>.md`에 결정 근거를 남긴 뒤 [01_CANON/](../../01_CANON/00_CANON_INDEX.md) 정본으로 승격(반영)합니다.
-3. **정리 원칙**: 채택되어 정본에 반영되었거나 폐기된 임시 초안은 주기적으로 정리해 작업대가 비대해지지 않게 유지합니다.
+## Operating Rules
+1. **Mark Tier-3b Provenance**: Place `> Provenance: Tier-3b AI Draft (Pending Human Approval)` at the top of AI-generated drafts so they are never confused with settled Tier-1 Canon (`01_CANON/`).
+2. **Promotion Path to Canon**: Once the human reviews and adopts a draft, log the rationale in `01_CANON/<project>/adr-<project>.md` and promote the approved content into [01_CANON/](../../01_CANON/00_CANON_INDEX.md).
+3. **Keep It Lean**: Clean up merged or discarded drafts periodically so the workbench does not turn into a cluttered junk drawer.

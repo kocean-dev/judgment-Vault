@@ -1,10 +1,10 @@
-# `99_ARCHIVE/` — 완료 · 동결 불변 보관소
+# `99_ARCHIVE/` — Completed & Frozen Immutable Archive
 
-> **권한 등급**: `🔒 영구 Read-Only` — 마감·출하 완료되었거나 신규 정본으로 대체된 과거 프로젝트·문서를 원형 그대로 보존하는 불변 아카이브입니다.
+> **Permission Tier**: `🔒 Permanent Read-Only` — An immutable vault zone preserving finished deliverables, closed projects, and superseded baselines exactly as they were finalized.
 
 ---
 
-## 운영 규칙
-1. **무단 수정·삭제 금지**: AI 에이전트는 인간의 명시적 지시 없이 본 폴더 하위 파일을 수정·덮어쓰기·삭제할 수 없습니다.
-2. **활성 인용 금지**: 본 폴더의 문서는 과거 기록이므로, 명시적 요청 없이 현재 활성 정본(`01_CANON/`)의 근거로 재인용하지 않습니다.
-3. **이관 시 표기**: 프로젝트 종료 시 `01_CANON/<프로젝트명>/` 폴더 통째로 옮기며, 개별 정본 이관 시 문서 최상단에 `[대체됨 → 신규 정본 경로 / ADR ID]` 배너를 남깁니다.
+## Operating Rules
+1. **No Unauthorized Edits or Deletions**: AI agents must never modify, overwrite, or delete files under `99_ARCHIVE/` without explicit human instruction *(OS-level read-only lock recommended)*.
+2. **No Active Citation**: Archived documents represent past states—do not cite them as active Tier-1 Canon (`01_CANON/`) unless the human explicitly asks.
+3. **Transfer Convention**: Move completed projects here as whole capsules (`01_CANON/<project>/` → `99_ARCHIVE/<project>/`). When retiring a single document, add a `[Superseded → new path / ADR ID]` banner at the top first.

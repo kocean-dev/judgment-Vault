@@ -7,7 +7,7 @@
 
 When collaborating long-term with a local AI agent in an Obsidian folder, **`LLM Wiki`**, or **vibe coding** setup, agents quietly overwrite settled baseline documents and earlier constraints evaporate. **`judgment-vault`** layers **three-tier permissions, zero-install pre-execution physical block hooks, and a zero-token verifier** on top of a plain Markdown folder to protect your **Living Canon**.
 
-This is the companion open starter repository referenced in Appendix C of ***Building a Living Canon: From Scattered Notes to Finished Work with AI*** by YL Khim.
+This is the companion open starter repository referenced in Appendix C of [***Building a Living Canon: From Scattered Notes to Finished Work with AI***](https://www.amazon.com/dp/B0HV47C2Y7) by YL Khim.
 
 | Aspect | Typical Notes / Vibe Coding Folder | **judgment-vault (Living Canon Starter)** |
 | :--- | :--- | :--- |
@@ -21,7 +21,7 @@ This is the companion open starter repository referenced in Appendix C of ***Bui
 
 ### A. Start Directly from This Repository *(Recommended — Guard Hooks & Verifier Included)*
 1. **Open Folder**: Open `judgment-vault` as an **Obsidian** vault and as the working folder for your local AI agent (Antigravity, Claude Code, Cursor, etc.).
-2. **Leave `_Constitution/` Alone**: `_Constitution/` holds the layered constitutional source; during normal work, only the thin root `AGENTS.md` (23 lines) loads automatically.
+2. **Leave `_Constitution/` Alone**: `_Constitution/` holds the layered constitutional source; during normal work, only the thin root `AGENTS.md` (~25 lines) loads automatically.
 3. **Fill Just 3 Places First**:
    - [00_HOME/Home.md](./00_HOME/Home.md) — Write your 3-line project goal and first prototype target date.
    - `02_SOURCES/` *(guide: [02_SOURCES/README.md](./02_SOURCES/README.md))* — Drop reference materials and raw notes *(AI Read-Only)*.
@@ -41,7 +41,7 @@ This is the companion open starter repository referenced in Appendix C of ***Bui
 
 ```text
 judgment-vault/
-├── AGENTS.md (+ CLAUDE.md)         # [Ask] 23-line entry-point adapter (explicit approval to modify)
+├── AGENTS.md (+ CLAUDE.md)         # [Ask] ~25-line entry-point adapter (explicit approval to modify)
 ├── .gitignore                      # [RO]  Excludes _Quarantine/, .env, and noisy editor state
 ├── .agents/                        # [RO]  Zero-install PreToolUse guard (hooks.json · guard-pretool.ps1)
 ├── .claude/                        # [RO]  Claude Code 3-tier permission rules (settings.json)
@@ -89,6 +89,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "tools\check-constitution.ps
 
 - **Repository License**: This starter repository (templates, folder skeleton, and PowerShell scripts) is released under the [MIT License](./LICENSE).
 - **Companion Books** *(All Rights Reserved — the MIT License applies strictly to this repository and does not apply to the books)*:
-  - ***Building a Living Canon: From Scattered Notes to Finished Work with AI*** (YL Khim, 2026)
+  - [***Building a Living Canon: From Scattered Notes to Finished Work with AI***](https://www.amazon.com/dp/B0HV47C2Y7) (YL Khim, 2026) · Kindle Edition *(Free promotion: Dec 8–10, 2026 PST)*
   - ***Judgment Computing — What Computers Execute After AI*** (YL Khim, 2026) · [Open Conceptual Manifesto](https://github.com/kocean-dev/judgment-computing)
   - ***The Delta of Thought: Thoughts Fade, Changes Remain*** (YL Khim, 2026)

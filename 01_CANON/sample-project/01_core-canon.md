@@ -1,23 +1,23 @@
-# 01. Core Canon — `sample-project` 단일 정본 (`SSOT`)
+# 01. Core Canon — `sample-project` Baseline Document (`SSOT`)
 
-> **권한 등급**: `🛡️ 조건부 Read-Only` (1등급 정본 — 인간 명시 승인 및 `adr-sample-project.md` 기록 없이 AI 직접 수정 금지)  
-> **전용 결정 원장**: [adr-sample-project.md](./adr-sample-project.md) · **전체 인덱스**: [00_CANON_INDEX.md](../00_CANON_INDEX.md)
-
----
-
-## 1. 프로젝트 정의 (이 문서를 내 프로젝트 정본으로 바꿔 쓰세요)
-- **프로젝트 목적 (What)**: *(예: 장편 소설 세계관 핵심 법칙 / 1인 앱 핵심 명세 / 독립 연구 핵심 가설)*
-- **대상 독자 / 사용자**: *(누가 이 결과물을 쓰거나 읽는가)*
-- **명시적 제외 범위 (Out of Scope)**: *(지금은 의도적으로 다루지 않는 영역)*
+> **Permission Tier**: `🛡️ Conditional Read-Only` (Tier-1 Living Canon — AI must never edit this file without explicit human approval and a matching entry in `adr-sample-project.md`)  
+> **Decision Ledger**: [adr-sample-project.md](./adr-sample-project.md) · **Canon Index**: [00_CANON_INDEX.md](../00_CANON_INDEX.md)
 
 ---
 
-## 2. 확정된 핵심 원칙 및 구조 (1등급 기준선)
-1. **원칙 1**: *(인간이 최종 확정한 불변 조건을 적으세요. AI가 이 원칙과 충돌하는 제안을 하면 먼저 경고를 올려야 합니다.)*
-2. **원칙 2**: *(확정된 구조, 용어, 수치, 세계관 규칙을 간결하게 유지합니다.)*
-3. **원칙 3**: *(새 아이디어는 여기에 바로 덮어쓰지 않고 `03_WORKBENCH/_Drafts/`에서 먼저 검증한 뒤 승인·승격합니다.)*
+## 1. Project Definition (Replace This Sample With Your Own Project)
+- **Project Goal (What)**: *(e.g., Core rules of a novel's world / Spec for a solo utility app / Core thesis of a research essay)*
+- **Target Reader / User**: *(Who will read, run, or judge the finished deliverable)*
+- **Explicit Out of Scope**: *(What you intentionally exclude right now to prevent scope creep)*
 
 ---
 
-> **최근 변경 이력 (`Delta`)** *(상세: `01_CANON/sample-project/adr-sample-project.md`)*
-> - `2026-11-30` (`P1-001`): `sample-project` 초기 정본 샘플 및 프로젝트 단위 캡슐화 구조 개시
+## 2. Settled Core Principles & Constraints (Tier-1 Baseline)
+1. **Principle 1**: *(State an invariant the human owner has locked in. If the AI proposes anything that contradicts this rule, it must warn first.)*
+2. **Principle 2**: *(Keep core structure, fixed terms, and non-negotiable constraints concise and concrete.)*
+3. **Principle 3**: *(Never overwrite settled principles directly—test new ideas in `03_WORKBENCH/_Drafts/` first, then promote after approval.)*
+
+---
+
+> **Recent Delta (Rolling 3–5 lines)** *(Details: `01_CANON/sample-project/adr-sample-project.md`)*
+> - `2026-12-07` (`P1-001`): Initialized `sample-project` baseline template inside the per-project encapsulation capsule.

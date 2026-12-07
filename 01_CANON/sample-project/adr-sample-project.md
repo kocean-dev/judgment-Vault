@@ -1,31 +1,31 @@
-# ADR-P1: `sample-project` 의사결정 기록
+# ADR-P1: `sample-project` Decision Record
 
-> **역할**: `01_CANON/sample-project/` 프로젝트의 핵심 의사결정과 사유의 변화량(`Before → Trigger → After`)을 누적 기록하는 프로젝트 전용 원장입니다.  
-> **운영 규칙**: 새 결정(`## P1-00N:`)은 전환점 표 바로 아래 **최신순(역순)**으로 추가합니다. 단일 파일이 `15건` 또는 `50 KB`를 넘으면 과거 상세 블록을 `archive/adr-sample-project-001-015.md`로 무손실 이관합니다.  
-> **권한 예외**: `01_CANON/` 내부 정본 본문은 `🛡️ 승인 필수`이나, `adr-*.md` 원장은 **2단계 선언 후 누적(Append-Only)**을 허용합니다 *(과거 기록 수정·삭제 금지)*.
-
----
-
-## 1. 현재 유효 기준선 (Active Snapshot — `P1-001`)
-
-- **핵심 방향**: `01_core-canon.md`를 단일 정본(`SSOT`)으로 삼아, 초안 검증(`03_WORKBENCH/_Drafts/`) → 인간 승인 → 본 ADR 기록 → 정본 승격 순환을 유지한다.
-- **유지 제약 / 영구 기각 금지선 (`Graveyard`)**: *(새 근거 없이 다시 꺼내지 않기로 합의한 기각안 목록)*
-- **다음 1순위**: `sample-project` 폴더명을 내 실제 프로젝트명으로 바꾸고 `01_core-canon.md`의 1등급 기준선 초안을 채운다.
+> **Role**: Project-specific decision ledger recording core choices, rejected alternatives, and the delta of thought (`Before → Trigger → After`) for `01_CANON/sample-project/`.  
+> **Operating Rule**: Insert new entries (`### P1-00N:`) **newest-first (reverse-chronological)** right below the Turning Points table. Once this file exceeds `15 entries` or `50 KB`, offload older detail blocks losslessly into `archive/adr-sample-project-001-015.md`.  
+> **Permission Exception**: While Canon bodies under `01_CANON/` require `🛡️` explicit approval, `adr-*.md` ledgers allow **Tier-2 Append-Only** entries *(never edit or delete past entries)*.
 
 ---
 
-## 2. 생각의 전환점 (Before → Trigger → After)
+## 1. Active Snapshot (`P1-001`)
 
-| ID | 날짜 | 유형 | 기존 생각 (Before) | 전환 계기 (Trigger) | 바뀐 생각 (After) | 상태 |
+- **Current Direction**: Treat `01_core-canon.md` as the single source of truth (`SSOT`), running the loop `draft in 03_WORKBENCH/_Drafts/ → human approval → log here → promote to Canon`.
+- **Constraints & Rejection Graveyard**: *(List discarded approaches here so AI never re-proposes them without new evidence.)*
+- **Next Priority**: Rename `sample-project/` to your real project slug and fill in the initial Tier-1 baseline in `01_core-canon.md`.
+
+---
+
+## 2. Turning Points (`Before → Trigger → After`)
+
+| ID | Date | Type | Before | Trigger | After | Status |
 | :---: | :---: | :---: | :--- | :--- | :--- | :---: |
-| **`P1-001`** | 2026-11-30 | 🌱 출발 | 대화창에 프로젝트 결정과 정본이 흩어져 세션이 바뀌면 맥락이 유실됨 | `judgment-vault` 안 B(`S-003`) 프로젝트 캡슐화 표준 채택 | `01_CANON/sample-project/` 아래에 1등급 정본(`01_core-canon.md`)과 전용 원장(`adr-sample-project.md`)을 함께 배치 | 🟢 유효 |
+| **`P1-001`** | 2026-12-07 | 🌱 Init | Project decisions and specs lived scattered across long AI chats and evaporated between sessions | Adopted `judgment-vault` v1.1 (`S-001`) per-project encapsulation | Bundled Tier-1 baseline (`01_core-canon.md`), dedicated ledger (`adr-sample-project.md`), and `archive/` inside `01_CANON/sample-project/` | 🟢 Active |
 
 ---
 
-## 3. 의사결정 연대기 (최신순 · 역순)
+## 3. Decision Log (Newest First)
 
-### P1-001: `sample-project` 정본 + 전용 ADR 캡슐화 기준선 개시 (템플릿 샘플)
-- **결정일**: 2026-11-30 | **상태**: 확정
-- **기존 생각 (Before)**: 작업 결정 원장과 정본 문서가 서로 다른 최상위 폴더에 떨어져 있어, 프로젝트가 여러 개로 늘어나면 추적과 아카이브 이관이 번거로움.
-- **전환 계기 (Trigger)**: `judgment-vault` `S-003` 결정에 따라 프로젝트 폴더 1곳에 정본·ADR·`archive/`를 자급자족 캡슐화하기로 함.
-- **바뀐 생각 (After)**: 실제 프로젝트의 방향 전환·구조 확정·대안 기각이 일어날 때마다 본 파일 상단에 `P1-002`, `P1-003` 순으로 3줄 델타를 누적하고, 프로젝트 종료 시 `sample-project/` 폴더 통째로 `99_ARCHIVE/`로 이동한다. *(기각 대안: 매번 정본 본문만 덮어쓰기 — 과거 의사결정 근거 유실 및 기각안 재진입 위험)*
+### P1-001: Initialize `sample-project` Living Canon Capsule (Template Sample)
+- **Date**: 2026-12-07 | **Status**: Active
+- **Before**: Baseline documents and decision records sat in separate top-level folders or inside ephemeral chat logs, making cross-session continuity and project archiving brittle.
+- **Trigger**: Initialized `judgment-vault` v1.1 (`S-001`) with per-project encapsulation.
+- **After (Decision)**: Record every meaningful pivot, structural commitment, or rejected alternative at the top of this ledger as `P1-002`, `P1-003`, etc., and move the entire project folder into `99_ARCHIVE/` upon completion. *(Rejected alternative: silently overwriting the baseline doc each time — destroys the rationale behind choices and invites rejected ideas back.)*

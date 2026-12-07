@@ -1,23 +1,19 @@
-# 쉬운 해설 일지 (`plain-notes.md`)
+# Plain-Language Journal (`plain-notes.md`)
 
-> **역할**: 정본(`01_CANON/`)과 결정 원장(`adr-*.md`)이 복잡해질 때, 창작자·소유자 본인이 1분 만에 큰 그림을 되찾기 위해 **일상 비유 2~3줄**로 핵심 전환점을 번역해 두는 노트입니다.
-
----
-
-## 작성 양식 (새 항목은 위에서부터 최신순 누적)
-
-- **YYYY-MM-DD — [핵심 전환 제목]** *(연계 ADR: `P1-00N` 또는 `S-00N`)*
-  - **일상 비유**: *(정본의 복잡한 변경을 친구에게 설명하듯 2~3줄로 풀이)*
-  - **핵심 결과**: 무엇이 더 단순해졌고, 무엇을 의도적으로 포기했는지 1줄 요약
+> **Role**: Whenever your Living Canon (`01_CANON/`) and decision ledgers (`adr-*.md`) grow dense, translate major turning points into **2–3 lines of everyday analogy** here so you can recover the big picture in under a minute.
 
 ---
 
-## 기록
+## Entry Template (Newest First)
 
-- **2026-11-30 — 프로젝트별 캐비닛 한 칸으로 묶기 (`S-003`)**
-  - **일상 비유**: 레시피(정본)는 거실 서랍에, 레시피를 왜 바꿨는지 적은 일지(ADR)는 안방 서랍에 따로 두면 메뉴가 늘어날수록 찾기 번거롭다. 그래서 프로젝트별 캐비닛(`01_CANON/sample-project/`) 하나에 정본과 ADR을 같이 넣어, 프로젝트가 끝나면 서랍 통째로 창고(`99_ARCHIVE/`)에 넣을 수 있게 줄였다.
-  - **핵심 결과**: 최상위 폴더를 5개로 줄였고, 볼트 자체 규칙 기록은 `00_HOME/adr-vault-system.md`로 모았다.
+- **YYYY-MM-DD — [Short Turning-Point Title]** *(Linked ADR: `P1-00N` or `S-00N`)*
+  - **Everyday Analogy**: *(Explain the structural shift in 2–3 plain sentences, as if to a friend)*
+  - **Key Outcome**: One sentence on what became simpler and what you intentionally left out
 
-- **2026-11-29 — 정본 공방의 3개 방 나누기 (`S-001 ~ S-002`)**
-  - **일상 비유**: 요리 재료(원본)와 완성 레시피(정본)와 연습 도마(작업대)를 한 책상에 올려두면 AI 조수가 재료까지 다 썰어 섞어 버린다. 그래서 `02_SOURCES`(재료 창고·손대지 마), `01_CANON`(공식 레시피·허락받고 고쳐), `03_WORKBENCH`(연습 도마·마음껏 써) 3개로 방을 나눴다.
-  - **핵심 결과**: 헌법은 `_Constitution/`으로 독립시키고 폴더명 종속은 바인딩 슬롯 6줄로 끊었다. 보호 구역 자동 Diff 차단은 첫날부터 번거로워질 수 있어 실사용 후 필요할 때 켜기로 보류했다.
+---
+
+## Entries
+
+- **2026-12-07 — Three Rooms and One Cabinet per Project (`S-001`)**
+  - **Everyday Analogy**: If raw ingredients (sources), the master recipe (Living Canon), and the chopping board (AI drafts) all sit on the same counter, an eager assistant eventually slices up your ingredients and rewrites your master recipe. Splitting the workshop into `02_SOURCES/` (pantry — do not touch), `01_CANON/` (master recipe — ask before editing), and `03_WORKBENCH/` (chopping board — work freely) stops accidental overwrites. Bundling each project's recipe and change log inside one folder (`01_CANON/sample-project/`) means when a project finishes, you can slide the whole drawer straight into `99_ARCHIVE/`.
+  - **Key Outcome**: Kept the vault down to 5 core folders, decoupled folder names from `_Constitution/Global/` via a 6-row binding table, and backed prose rules with zero-install pre-execution guard hooks.

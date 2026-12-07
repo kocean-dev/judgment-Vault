@@ -1,15 +1,15 @@
 ﻿<#
 .SYNOPSIS
-    보편 디지털 헌법 공통 0-토큰 결정론적 검증기 (check-constitution.ps1)
+    Zero-token deterministic governance & hygiene verifier (check-constitution.ps1)
 .DESCRIPTION
-    어느 볼트/프로젝트에서도 단독 실행 가능하며, 오탐 0% 핵심 4대 거버넌스 불변식을 검사한다:
-      1. 평문 API 키·비밀 토큰(\b 정밀 정규식) 0건 스캔 (비밀값 미출력)
-      2. Git 추적 목록(git ls-files) 내 _Quarantine/ · .env · 세금/개인키 파일 혼입 0건
-      3. OneDrive 충돌 복사본 및 빈 스텁(<200B, 99_완료/99_ARCHIVE/_Quarantine 제외) 0건
-      4. 루트 AGENTS.md 상단 참조 링크 실존·줄 수 경고(>40줄) 및 활성 ADR Mermaid [[ 금지·50KB 경고
-    옵션:
-      -Quiet    : PASS 시 스캔 수량 포함 1줄 요약만 출력 (FAIL 시 상세 오류 출력)
-      -WithDiff : git diff --numstat 결과를 동일 호출에 합산 출력 (3줄 실증 영수증 1턴 마감용)
+    Standalone verifier enforcing 4 zero-false-positive governance invariants in ~1 second:
+      1. Zero plaintext API keys / secret tokens (strict word-boundary regex; never prints secrets)
+      2. Zero _Quarantine/, .env, or private key files tracked in Git (git ls-files)
+      3. Zero cloud-sync conflict copies and zero empty stubs (<200B, excluding 99_ARCHIVE/_Quarantine)
+      4. Valid root AGENTS.md header links, AGENTS.md length warning (>40 lines), ADR Mermaid [[ check, and 50 KB warning
+    Options:
+      -Quiet    : Print a single-line PASS summary with scan counts (prints full details on FAIL)
+      -WithDiff : Append git diff --numstat output for concise evidence receipts
 #>
 param(
     [string]$VaultPath = (Get-Location).Path,
@@ -69,11 +69,11 @@ $conflictHits = 0
 $stubHits = 0
 foreach ($f in $allMd) {
     $rel = $f.FullName.Substring($VaultPath.Length + 1)
-    if ($f.BaseName -cmatch '-(DESKTOP|LAPTOP|PC|WIN|Rocky)-[A-Za-z0-9]+$' -or $f.BaseName -match '충돌 사본') {
+    if ($f.BaseName -cmatch '-(DESKTOP|LAPTOP|PC|WIN)-[A-Za-z0-9]+$' -or $f.BaseName -match 'Conflict Copy') {
         $conflictHits++
-        Add-Issue 'ONEDRIVE-CONFLICT' "Possible OneDrive conflict copy: $rel"
+        Add-Issue 'SYNC-CONFLICT' "Possible cloud-sync conflict copy: $rel"
     }
-    if ($f.Length -lt 200 -and $rel -notlike '99_완료\*' -and $rel -notlike '99_ARCHIVE\*') {
+    if ($f.Length -lt 200 -and $rel -notlike '99_ARCHIVE\*') {
         $stubHits++
         Add-Issue 'EMPTY-STUB' "$rel is suspiciously small ($($f.Length) bytes)"
     }
@@ -101,7 +101,7 @@ if (Test-Path -LiteralPath $agentsPath) {
 
 $activeAdrs = @($allMd | Where-Object {
     $rel = $_.FullName.Substring($VaultPath.Length + 1)
-    $_.Name -like 'adr-*.md' -and $rel -notlike '99_ARCHIVE\*' -and $rel -notlike '99_완료\*' -and $rel -notmatch '(^|\\)archive\\'
+    $_.Name -like 'adr-*.md' -and $rel -notlike '99_ARCHIVE\*' -and $rel -notmatch '(^|\\)archive\\'
 })
 foreach ($a in $activeAdrs) {
     $rel = $a.FullName.Substring($VaultPath.Length + 1)

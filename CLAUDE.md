@@ -1,6 +1,6 @@
-# CLAUDE.md — Claude Code 호환 진입 포인터
+# CLAUDE.md — Claude Code Entry-Point Pointer
 
-본 워크스페이스의 정식 에이전트 운영 규약은 루트의 [AGENTS.md](./AGENTS.md)에 단일 정의(`SSOT`)되어 있습니다.
+The single source of truth (`SSOT`) for agent governance in this workshop is defined in the root [AGENTS.md](./AGENTS.md).
 
-- 작업 시작 시 반드시 [AGENTS.md](./AGENTS.md)를 먼저 읽고 모든 바인딩 슬롯, 3단 권한(`🔒 Read-Only` · `🛡️ 승인+ADR` · `✏️ 자유 쓰기`), 절대 금지선, 비대칭 개입 규칙을 그대로 준수하세요.
-- 경계 충돌·예외 판정이 생기면 [_Constitution/Global/CONSTITUTION.md](./_Constitution/Global/CONSTITUTION.md), [_Constitution/Global/OPERATIONS.md](./_Constitution/Global/OPERATIONS.md), [_Constitution/LOCAL_POLICY.md](./_Constitution/LOCAL_POLICY.md)를 지연 참조하세요.
+- Before starting any task, read [AGENTS.md](./AGENTS.md) first and follow all folder binding slots, three-tier permission boundaries (`🔒 Read-Only` · `🛡️ Approval + ADR` · `✏️ Free-Writing`), absolute red lines, and asymmetric intervention rules.
+- On boundary conflicts or exception rulings, lazy-load [_Constitution/Global/CONSTITUTION.md](./_Constitution/Global/CONSTITUTION.md), [_Constitution/Global/OPERATIONS.md](./_Constitution/Global/OPERATIONS.md), and [_Constitution/LOCAL_POLICY.md](./_Constitution/LOCAL_POLICY.md).

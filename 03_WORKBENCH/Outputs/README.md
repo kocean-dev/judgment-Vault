@@ -1,10 +1,10 @@
-# `03_WORKBENCH/Outputs/` — 컴파일된 파생 산출물 구역
+# `03_WORKBENCH/Outputs/` — Compiled Deliverables Zone
 
-> **권한 등급**: `✏️ AI 자유 쓰기 허용` — 확정된 1등급 정본(`01_CANON/`)을 기반으로 외부에 내보낼 결과물을 뽑아내는 출력 공간입니다.
+> **Permission Tier**: `✏️ AI Free-Writing Allowed` — The output zone where settled Tier-1 Living Canon (`01_CANON/`) is compiled into concrete artifacts ready for the outside world.
 
 ---
 
-## 여기에 무엇이 생성되나요?
-- 소설 원고 챕터, 블로그/기고문 초고, 기획서, 발표 자료, 개발 명세서 등 **현실 독자·시장·실행 환경으로 출하(`Ship`)할 산출물**
-- 산출물 없이 정본만 끝없이 다듬는 **'무한 유예'**를 막기 위해, 정본이 어느 정도 모이면 반드시 이곳에 1차 결과물을 꺼내 외부 마찰과 검증을 받습니다.
-- 출하가 완전히 끝난 최종 버전은 수정 방지를 위해 [99_ARCHIVE/](../../99_ARCHIVE/README.md)로 옮겨 동결합니다.
+## What Belongs Here?
+- Book chapters, articles, specs, pitch decks, proposals, code design docs, or prototypes built to **ship (`Ship`)** to real readers, users, or runtime environments.
+- To prevent **endless deferral** (polishing a Canon forever without shipping), pull a first prototype out into `Outputs/` as soon as your baseline holds together and test it against real-world friction.
+- Once a deliverable is finalized and published, move the frozen release copy into [99_ARCHIVE/](../../99_ARCHIVE/README.md) to lock it against accidental edits.

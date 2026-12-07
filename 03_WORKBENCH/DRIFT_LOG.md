@@ -1,14 +1,14 @@
-# DRIFT_LOG — 정본(`01_CANON`) ↔ 현실 불일치 진단 로그
+# DRIFT_LOG — Canon (`01_CANON`) vs. Reality Mismatch Log
 
-> **역할**: AI 에이전트나 인간이 작업 중 **1등급 정본(`01_CANON/`)의 내용과 실제 산출물·현실 데이터 사이의 불일치(`DRIFT`)**를 발견했을 때, 정본을 임의로 고치지 않고 먼저 기록해 보고하는 진단 일지입니다.
+> **Role**: Whenever the AI or human spots a mismatch (`DRIFT`) between a settled Tier-1 baseline (`01_CANON/`) and real-world data, code, or compiled outputs, log it here first instead of silently editing the Canon.
 
 ---
 
-## 핵심 원칙
-- **DRIFT는 자동 수정 대상이 아니라 발견·보고 대상입니다.**
-- 불일치가 발견되면 AI는 `01_CANON/`을 임의로 덮어쓰지 않고 아래 표에 1줄을 추가한 뒤 인간에게 보고합니다.
-- 인간은 검토 후 **① 정본을 개정(해당 프로젝트 `adr-*.md` 기록)**할지, **② 현실 산출물을 정본에 맞게 되돌릴지** 최종 판단합니다.
+## Core Rule
+- **DRIFT is reported, never auto-patched into Canon.**
+- When a mismatch appears, the AI leaves `01_CANON/` untouched, appends one row below, and alerts the human owner.
+- The human then decides whether to **① amend the Canon** (with an `adr-*.md` entry) or **② bring the output/code back in line with the Canon**.
 
-| 발견일 | 대상 정본 (`01_CANON/`) | 정본 기준 내용 | 실제 현실 / 산출물 상태 | 처리 상태 |
+| Date Found | Target Canon (`01_CANON/`) | Canon Expectation | Observed Reality / Output | Status |
 | :---: | :--- | :--- | :--- | :---: |
-| `YYYY-MM-DD` | *(예: `sample-project/01_core-canon.md`)* | *(정본에 적힌 기준)* | *(실제 관찰된 차이)* | 🟡 대기 |
+| `YYYY-MM-DD` | *(e.g., `sample-project/01_core-canon.md`)* | *(Rule stated in Canon)* | *(Actual divergence observed)* | 🟡 Open |

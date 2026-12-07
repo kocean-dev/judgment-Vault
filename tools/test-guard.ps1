@@ -2,7 +2,7 @@
 .SYNOPSIS
     10-second live blocking demo & regression test for .agents/guard-pretool.ps1
 .DESCRIPTION
-    Feeds 14 realistic PreToolUse JSON payloads (Read-Only attacks, path traversal,
+    Feeds 15 realistic PreToolUse JSON payloads (Read-Only attacks, path traversal,
     self-tampering, shell bypasses, Canon approval gate, ADR Append-Only, normal
     workbench writes, and malformed JSON fail-closed) into guard-pretool.ps1 and
     verifies every decision deterministically with 0 tokens.

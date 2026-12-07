@@ -1,14 +1,14 @@
-# `02_SOURCES/` — 2등급 외부 원천 · 3a등급 인간 메모 구역
+# `02_SOURCES/` — Tier-2 External Sources & Tier-3a Raw Human Notes
 
-> **권한 등급**: `🔒 AI Read-Only` — **사람은 자유롭게 자료를 넣고 수정할 수 있지만, AI 에이전트는 이 폴더의 파일을 절대로 수정·윤문·덮어쓰기·삭제할 수 없습니다.**
+> **Permission Tier**: `🔒 AI Read-Only` — **Humans may freely add, edit, or organize files here, but AI agents must never modify, polish, overwrite, or delete anything in this folder.**
 
 ---
 
-## 여기에 무엇을 넣나요?
-- **2등급 원천 (Evidence)**: 논문 발췌, 기사 스크랩, 원본 데이터, 실측 로그, 인터뷰 기록, 참고 PDF/텍스트
-- **3a등급 인간 메모 (Raw Thoughts)**: 아직 정제되지 않은 내 날것의 아이디어, 브레인스토밍 메모, 회의 필기
+## What Goes Here?
+- **Tier-2 Primary Sources (Evidence)**: Paper excerpts, clipped articles, raw datasets, benchmark logs, interview notes, reference PDFs/text.
+- **Tier-3a Raw Human Notes**: Unpolished ideas, voice-note transcripts, rough brainstorms, and meeting jottings.
 
-## 왜 AI에게 읽기 전용인가요?
-1. AI가 원본 자료를 "깔끔하게 정리"라며 덮어써 버리면, 나중에 AI의 요약에 환각이나 누락이 생겼을 때 대조할 **원본 증거가 사라집니다.**
-2. 인간이 적은 날것의 메모(`3a`)를 AI가 직접 고치면 내 생각과 AI의 각색(`3b`)이 섞여 **자기 오염**이 발생합니다.
-3. 따라서 AI는 이곳의 자료를 **읽고 참고만** 하고, 요약·정리·초안 결과물은 반드시 [`03_WORKBENCH/_Drafts/`](../03_WORKBENCH/_Drafts/README.md)에 새 파일로 작성해야 합니다.
+## Why Is This Read-Only for AI?
+1. If an AI "cleans up" and overwrites your source material, you lose the **original evidence** needed to catch hallucinations or quiet omissions later.
+2. If an AI edits your raw human notes (`3a`) in place, your intent gets blended with AI rewrites (`3b`), creating **self-contamination**.
+3. Therefore, AI must **read only** from `02_SOURCES/` and write all summaries, analyses, or structured drafts as new files inside [`03_WORKBENCH/_Drafts/`](../03_WORKBENCH/_Drafts/README.md).

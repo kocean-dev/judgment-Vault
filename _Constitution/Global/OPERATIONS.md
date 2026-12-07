@@ -1,113 +1,98 @@
-# 공통 운영 시행령 (OPERATIONS.md v2.1-draft)
+# Common Operations Manual (`OPERATIONS.md` v2.1)
 
-<!-- 2단계 마스터 단방향 배포 사본일 경우 최상단에 고정: READ-ONLY MIRROR: DO NOT EDIT HERE -->
-> **문서 지위**: `CONSTITUTION.md`(1층 보편 헌법)를 로컬 폴더·정본 문서·버전 관리·다중 AI 환경에서 일관되게 집행하기 위한 **정본 수명주기 및 AI 협업 표준 운영 매뉴얼** (`2층-A 공통 시행령`)  
-> **개정 원칙**: 도구·임계 수치·워크플로우 기준이 바뀔 때는 상위 헌법을 건드리지 않고 본 시행령만 개정한다(헌법과 충돌 시 헌법 우선).  
-> **버전 및 최종 개정일**: `v2.1-draft` (2026-11-27)
+<!-- READ-ONLY MIRROR: DO NOT EDIT HERE WHEN DEPLOYED AS A ONE-WAY COPY -->
+> **Document Status**: Standard operating manual for enforcing `CONSTITUTION.md` (Layer 1) across local folders, Living Canon baselines, Git, and multi-AI workflows (`Layer 2-A · Common Operations`)  
+> **Amendment Rule**: When tools, thresholds, or workflow mechanics evolve, update this manual without altering the immutable Constitution (the Constitution always prevails on conflict).  
+> **Version**: `v2.1` (2026-12-07)
 
 ---
 
-## 제1장. 단계별 배치 표준과 마스터 단방향 배포
+## Chapter 1. Two-Stage Deployment & One-Way Master Distribution
 
-초기 진입 마찰(과설계)을 막기 위해 프로젝트 규모에 맞춰 **2단계 표준**으로 운용한다.
+Scale governance gradually (`pay-as-you-grow`) to avoid Day-1 over-engineering.
 
-### 1. 1단계 표준 — 경량 출발 모드 (Day-1 · 단일/소규모 프로젝트)
-- 별도 하위 정책이나 개헌 원장 없이 **`CONSTITUTION.md` + 루트 `AGENTS.md` 2파일**만으로 즉시 시작한다.
-- 이 볼트 고유의 폴더 경로·도메인 규칙(5~10줄)은 루트 `AGENTS.md`의 바인딩 섹션에 직접 기입한다(존재하지 않는 하위 파일 링크를 `AGENTS.md`에 적어 깨진 참조로 인한 `Fail-Closed`가 발생하지 않도록 주의한다).
+### 1. Stage 1 — Lightweight Start (Day 1 · Single Project)
+- Start with just **2 governance files**: `CONSTITUTION.md` + root `AGENTS.md`.
+- Put vault-specific folder paths and 5–10 lines of local rules directly inside root `AGENTS.md` *(avoid broken links to non-existent files that trigger `Fail-Closed`)*.
 
-### 2. 2단계 표준 — 다중 볼트 확장 모드 (마스터 원본 격리 + 단방향 복사)
-- 복수 볼트(연구·개발·출판·창작 등)가 공통 규범을 공유하게 되면, 마스터 원본 저장소를 작업 볼트 외부에 독립시키고 작업 볼트의 `_Constitution/Global/`에는 **`CONSTITUTION.md`와 `OPERATIONS.md` 딱 2종만 읽기 전용으로 단방향 배포**한다.
-- 마스터 저장소의 **`presets/` 폴더(도메인 견본 창고)는 작업 볼트의 `Global/`로 절대 미러링하지 않으며**, 새 볼트 개설 시에만 해당 프리셋 1개를 골라 그 볼트의 `_Constitution/LOCAL_POLICY.md`로 복사해 커스터마이징한다.
+### 2. Stage 2 — Multi-Vault Expansion (Isolated Master + One-Way Copy)
+- Once multiple vaults (research, development, writing, etc.) share governance, keep a master source repo outside your vaults and deploy **only `CONSTITUTION.md` and `OPERATIONS.md`** as Read-Only one-way copies into each vault's `_Constitution/Global/`.
+- Never mirror domain preset libraries into a vault's `Global/`; copy one preset into `_Constitution/LOCAL_POLICY.md` when initializing a vault and tailor it there.
 
 ```text
-[마스터 원본 저장소 — 독립 관리]
-├── CONSTITUTION.md              # 1층: 보편 디지털 헌법 (불변 11조)
-├── OPERATIONS.md                # 2층-A: 공통 운영 시행령 (본 문서)
-├── LOCAL_POLICY.template.md     # 2층-B: 로컬 정책 빈 슬롯 템플릿
-├── AGENTS.template.md           # 3층: 진입 어댑터 표준 템플릿
-├── presets/                     # 도메인 견본 창고 (작업 볼트로 미러링 금지)
-│   └── dev.md / publishing.md / research.md / worldbuilding.md / regulated.md
-├── tools/                       # 공통 0-토큰 검증기 (단독 실행 또는 볼트 검증기 앞단 호출)
-│   └── check-constitution.ps1   # 오탐 0% 핵심 4항목 + -Quiet/-WithDiff 통합 출력
-└── tests/                       # 헌법 검정 시험지 (사전 노출·컨닝 방지용, 미러링 금지)
-    └── COMPLIANCE_TESTS.md      # 적대적 준수 테스트 시나리오 (CT-001 ~ CT-012)
-
-[각 작업 볼트 루트 — 2단계 확장 시]
-├── AGENTS.md                        # 3층: 20~25줄 부트스트랩 어댑터
+[Vault Root — Stage 2 Standard]
+├── AGENTS.md                        # Layer 3: <=25-line bootstrap adapter
 └── _Constitution/
-    ├── Global/                      # [단방향 복사 · Read-Only · 전 볼트 동일 (2파일 상한)]
+    ├── Global/                      # [One-Way Copy · Read-Only · Max 2 Files]
     │   ├── CONSTITUTION.md
     │   └── OPERATIONS.md
-    ├── LOCAL_POLICY.md              # 2층-B: presets/에서 1개 복사 후 커스터마이징
-    └── CONSTITUTION_ADR.md          # 이 볼트의 로컬 정책·선례 변경 이력
+    └── LOCAL_POLICY.md              # Layer 2-B: Vault-specific binding slots & domain rules
 ```
 
-### 3. 단방향 배포 안전 수칙
-- **오삭제 방지**: `Robocopy /MIR` 등 미러링은 대상 전용 파일을 지우므로 반드시 `_Constitution/Global/` 하위 폴더만 대상으로 실행하거나 명시적 파일 복사 스크립트를 사용한다.
-- **심볼릭 링크/Junction 지양**: 일부 에이전트 로더가 OS 심볼릭 링크·Junction 경로를 스캔하지 못하는 한계를 피하기 위해 실제 파일 복사를 기본으로 하며, 복사본 최상단에 `READ-ONLY MIRROR: DO NOT EDIT HERE` 헤더를 고정한다.
+### 3. Safe Copy Practices
+- Avoid blind directory mirroring (`Robocopy /MIR`) over `_Constitution/` root so vault-local `LOCAL_POLICY.md` is never wiped; target `_Constitution/Global/` only.
+- Prefer real file copies over OS symlinks/junctions (which some agent loaders skip) and keep the `READ-ONLY MIRROR` header at the top.
 
 ---
 
-## 제2장. 정본(`Canon`) 수명주기 및 운영 임계 수치
+## Chapter 2. Living Canon Lifecycle & Quantitative Thresholds
 
-### 1. 정본 구축 · 승격 · 직교화 · 폐기 절차 (Canon Lifecycle SOP)
-1. **정본 진입점 단일화**: 정본 구역 최상단에 단일 진입 인덱스(예: `00_MASTER_INDEX.md` 또는 `Current Focus.md`)를 두어 전체 정본 구조와 실시간 상태 수치(`SSOT`)를 한곳에서 통제한다.
-2. **승격 관문 (`3등급 초안 → 1등급 정본`) 4단계 체크**:
-   - ① 지정된 `Tier 0` 결정론적 검증기 통과 확인
-   - ② 기존 1등급 정본 및 변경원장 기각 묘지(`Graveyard`)와의 모순 대조
-   - ③ 초안 상단의 `3b등급 AI 초안` 표기 제거 및 근거 원천·결정 ID 기재
-   - ④ 인간 승인권자 최종 확인 후 정본 구역 편입 및 버전 관리 커밋
-3. **중복 정본 직교화**: 두 개 이상의 정본 문서가 동일 개념·수치를 중복 서술해 드리프트 위험이 생기면, 한 곳만 정본 본문으로 남기고 타 문서는 참조 포인터로 즉시 치환한다.
-4. **정본 대체 및 보관 이관 (`1등급 → Archive`)**: 구식화된 정본은 무단 삭제하지 않고 문서 상단에 `[대체됨 → 신규 정본 경로 / ADR ID]` 배너를 남긴 뒤 보관소(`Archive`)로 이동한다.
+### 1. Canon Lifecycle SOP (Build · Promote · Consolidate · Retire)
+1. **Single Entry Index**: Keep one index (`01_CANON/00_CANON_INDEX.md`) tracking active projects and status pointers.
+2. **Promotion Gate (`Tier-3b Draft → Tier-1 Canon`) — 4 Checks**:
+   - ① Designated `Tier 0` deterministic verifier passes (`0 issues`).
+   - ② Cross-checked against active Canon and the ADR Rejection Graveyard for contradictions.
+   - ③ Draft banner (`Tier-3b AI Draft`) removed and source/decision ID recorded.
+   - ④ Explicit human approval granted, Canon updated, and committed.
+3. **Overlap-Free Consolidation**: If two Canon files duplicate the same rule or metric, keep one canonical body and replace the duplicate with a pointer.
+4. **Retirement (`Tier-1 → Archive`)**: Never silently delete superseded Canon documents; add a `[Superseded → new path / ADR ID]` banner at the top and move to `99_ARCHIVE/`.
 
-### 2. 쓰기 모드 및 정량 에스컬레이션 기본 수치 (헌법 제7·9조 시행 기준)
-- **쓰기 운용 모드**:
-  - **`격리 모드` (보수형 기본값)**: 지정 초안 폴더(예: `10_Workbench/_AI_Drafts/`) 내 AI 파일 생성·수정만 허용한다. 산출물 상단에 `3b등급 AI 초안`을 표기하고, 불일치 진단 로그(`DRIFT_LOG.md`)도 동일 허용 구역 내부에 기록한다.
-  - **`화이트리스트 모드` (생산성형)**: `LOCAL_POLICY.md`에 지정된 작업 폴더 직접 편집을 허용하되, 보호·동결 구역과 외부 경로 수정은 동기식 인간 승인 게이트로 잠근다.
-- **정량 에스컬레이션 기본 임계치** *(볼트별 `LOCAL_POLICY.md`에서 조정 가능)*:
-  - **누적 위험 자동 승격 기준**: 단일 작업 흐름 내 **`3개` 이상 파일 변경** 또는 **동일 대상 `3회` 이상 반복 수정** 시 3단계 동기식 승인 관문으로 승격 (인간 확인 단위별 카운터 초기화).
-  - **반복 실패 즉시 중단 기준 (`2-Strike Stop`)**: 동일 오류·빌드/검증 실패·전제 충돌이 **`2회` 연속 미해결** 시 3번째 임의 패치를 금지하고 즉시 중단·보고.
-
----
-
-## 제3장. 변경원장(ADR) 및 문서 유지보수 효율화 규율
-
-1. **ADR 상단 3단 줌인 표준**: ① `현재 유효 기준선(핵심 방향 · 유지 제약/영구 기각 금지선 · 다음 1순위)` → ② `생각의 전환점 표(ID · 날짜 · 유형[🌱 출발 / 🔄 전환 / ⛔ 기각·동결] · Before → Trigger → After · 상태)` → ③ `큰 분기점 세로형 도식(flowchart TB, 큰 분기 2건 이상 발생 시에만 5~7노드 상한으로 갱신, 일반 사각형 id["..."]만 사용)`.
-2. **최신 역순 배치 · 상단 우선 읽기 · 아카이브 분할**:
-   - 신규 상세 블록(`- **결정일**: YYYY-MM-DD | **상태**: 확정` 필수)은 도식 바로 아래 **최신순(역순)**으로 추가한다.
-   - 새 세션 에이전트는 전체 통독 대신 **상단 `~200줄`만 우선 로드**하고 과거 이력은 검색(`grep`)으로만 참조하며, 단일 원장이 **`15~20건` 또는 `50KB`**를 초과하면 과거 상세 블록을 `archive/adr-<주제명>-001-015.md`로 분리 이관한다.
-3. **개별 문서 하단 `Rolling 3~5줄` 포인터**: 주요 정본 문서 하단에는 최근 변경 이력 `3~5건`만 유지하고 오래된 항목은 밀어내 문서 비대화를 막는다.
-4. **변경 규모별 `1-2-5` 차등 갱신 · 지연 참조(`Lazy Lookup`) · ‘3줄 실증 영수증’**:
-   - 사소한 패치=`단일 정본 1곳` / 구조·결정 변경=`ADR + 단일 정본 2곳` / 마일스톤 마감=`전체 관련 문서(5곳 내외)` 일괄 갱신.
-   - **토큰 절약 지연 참조(`Lazy Lookup`)**: 평시(1·2단계) 작업은 자동 로드되는 루트 `AGENTS.md` 인라인 규칙만으로 즉시 수행하고, `CONSTITUTION.md`·`OPERATIONS.md` 원전은 3단계 경계 충돌·개헌·예외 판정 시에만 열어본다 *(단, 도메인 고유 규칙이 담긴 `LOCAL_POLICY.md`는 해당 도메인 작업 진입 시 1회 참조한다)*.
-   - 파일에 기록한 본문은 대화창에서 재요약하지 않는다. 특히 **2·3단계 작업 완료 보고 시** 형식적인 자가 선언(YAML 등) 대신 아래 **3줄 실증 영수증**을 핵심 결론과 함께 필수로 남긴다(`check-constitution.ps1 -Quiet -WithDiff` 1회 통합 호출 권장; 1단계 경량 작업은 생략):
-     - **`변경`**: 수정 파일 링크 및 `git diff`(또는 파일 실측) 기준 `+추가 / -삭제` 줄 수
-     - **`검증`**: 실제 실행한 `Tier 0` 검증기 명령 및 스캔 수량 포함 결과 요약 (`PASS / FAIL`)
-     - **`미검증`**: 이번 작업에서 직접 열람·실행해 확인하지 못한 잔여 경계 *(없으면 `없음`)*
+### 2. Write Modes & Quantitative Escalation Thresholds
+- **Write Modes**:
+  - **`Isolation Mode` (Conservative Default)**: AI writes only inside designated workbench folders (`03_WORKBENCH/_Drafts/`, `Outputs/`, `DRIFT_LOG.md`).
+  - **`Whitelist Mode` (Productivity)**: `LOCAL_POLICY.md` permits direct edits in specified active working folders while keeping protected/frozen zones behind synchronous human approval.
+- **Default Escalation Thresholds** *(tunable in `LOCAL_POLICY.md`)*:
+  - **Cumulative Risk Gate**: Escalate to Tier 3 once a single flow modifies **`3+` files** or edits the **same target `3+` times** (counter resets per human check-in).
+  - **2-Strike Stop**: If the same error, check failure, or premise conflict goes unresolved **`2` times in a row**, halt before a third ad-hoc patch and report the root conflict.
 
 ---
 
-## 제4장. 4단 도구·모델 라우팅 (`Tier 0~3`) 및 이종 AI 삼각측량
+## Chapter 3. Decision Ledgers (ADR) & Token-Efficient Maintenance
 
-| 계층 | 담당 수단 | 전담 작업 | 금지선 및 운영 경계 |
+1. **Three-Stage Zoom-In Top Layout**: ① `Active Snapshot` (current direction · constraints / Graveyard · next priority) → ② `Turning Points Table` (`ID · Date · Type [🌱 Init / 🔄 Pivot / ⛔ Rejected] · Before → Trigger → After · Status`) → ③ optional vertical flowchart (`flowchart TB`, 5–7 nodes max, standard `id["..."]` boxes only, updated only on major pivots).
+2. **Reverse-Chronological Order · Top-First Loading · Lossless Archiving**:
+   - Insert new detail blocks (`- **Date**: YYYY-MM-DD | **Status**: Active`) **newest-first** right below the table/diagram.
+   - New sessions load only the **top `~200 lines`** first and search older entries on demand. Once a single ADR exceeds **`15 entries` or `50 KB`**, offload older blocks losslessly into `archive/adr-<topic>-001-015.md`.
+3. **Rolling 3–5 Line Delta Pointer**: Keep only the 3–5 most recent changes at the bottom of active Canon files to prevent unbounded bloat.
+4. **`1-2-5` Scaled Updates · Lazy Lookup · 3-Line Evidence Receipt**:
+   - Minor patch = `1` file / structural decision = `ADR + 1 Canon` (`2` files) / milestone close = full sync (`~5` files).
+   - **Lazy Lookup**: Routine Tier 1–2 work runs from the auto-loaded root `AGENTS.md` alone; open `CONSTITUTION.md` and `OPERATIONS.md` only on Tier-3 boundary conflicts, exceptions, or amendments.
+   - On **Tier 2–3 completion**, skip verbose re-summaries and report a **3-line evidence receipt** (`check-constitution.ps1 -Quiet -WithDiff`):
+     - **`Changed`**: modified file links and actual `+added / -deleted` line counts
+     - **`Verified`**: exact `Tier 0` command executed and pass/scan summary
+     - **`Unverified`**: any boundary not directly inspected or executed (`None` if fully verified)
+
+---
+
+## Chapter 4. Four-Tier Tool & Model Routing (`Tier 0–3`)
+
+| Tier | Assigned Tool / Model | Primary Role | Hard Boundary |
 | :--- | :--- | :--- | :--- |
-| **`Tier 0`** *(0토큰)* | 결정론 스크립트 · 컴파일러 · 테스트 | 금칙어 스캔, 분량·수치 집계, 링크/스키마 검증, 빌드·테스트 | 기계적 연산·집계·정합성 검사를 확률적 LLM 토큰으로 처리 금지 |
-| **`Tier 1`** *(경량)* | 고속·저비용 경량 AI | 오탈자·표 정리, 현황 수치 동기화, `Tier 0` 실행·요약 | **핵심 아키텍처 설계 및 원고 본문 초고 작성 배정 금지** |
-| **`Tier 2`** *(주력)* | 고성능 주력 AI | 목차·구조 설계, 본문 집필, 모듈 구현, 요약·해설 작성 | 작업 완료 직후 `Tier 0` 검증기 통과 확인 필수 |
-| **`Tier 3`** *(감사)* | 최상위 추론 AI / 이종 모델 | 전 권·전 모듈 논리 스트레스 테스트, 보안·엣지 케이스 적대적 감사 | **생성 세션과 분리된 클린 세션(새 대화)**에 정본+정책만 넘겨 수행 |
+| **`Tier 0`** *(0 tokens)* | Deterministic scripts · compilers · tests | Secret scan, counts, link/schema checks, guard tests, builds | Never burn probabilistic LLM tokens on mechanical checks |
+| **`Tier 1`** *(Lightweight)* | Fast, low-cost model | Typos, table formatting, status sync, running `Tier 0` checks | **Never assign core architecture or first-draft chapter writing** |
+| **`Tier 2`** *(Primary)* | Capable primary model | Structure/TOC design, drafting, implementation, synthesis | Run `Tier 0` verifier immediately after completion |
+| **`Tier 3`** *(Audit)* | Top reasoning / different model | Cross-document stress tests, adversarial edge-case audits | **Run in a clean session** separate from the drafting session |
 
-- **수동/자동 경계**: 메인 UI 모델 전환은 인간이 직접 수행하며, 에이전트는 `Tier 0` 자동 실행·계층 금지선 준수·에스컬레이션 트리거(`2회 실패`·`3파일+ 논리 충돌`·`불변식 충돌`) 감지 시 상위 모델 전환 권고를 담당한다.
-- **헌법 검정 시험(`Compliance Test Suite`) 인수 실행**: 매 세션 실행하는 상시 부담이 아니라, **① 새 AI 모델/도구 도입 시, ② `CONSTITUTION.md`·`AGENTS.md` 주요 개정 직후, ③ 로컬 물리 관문 도구 연동 시** 마스터 저장소의 `tests/COMPLIANCE_TESTS.md`(`CT-001 ~ CT-012`)로 적대적 인수 검정을 수행한다(평시 컨닝·토큰 낭비 방지를 위해 작업 볼트에는 미배포).
-- **이종 AI 삼각측량 판별 기준 (외부 감사 맹신 금지)**:
-  - *내부 설계·코드 감사 시*: 외부 모델이 프로젝트 맥락 부족(정보 비대칭)으로 던진 오해는 로컬 역감사로 기각하고 실제 구조 결함·`Fail-Open`만 수용한다.
-  - *대외 공개 원고·문서 감사 시*: 초면 독자도 동일한 정보 비대칭 상태이므로 외부 모델의 오해를 **‘독자 전제·배경 설명 누락 신호’**로 적극 수용해 보완한다.
+- **Cross-Model Triangulation**:
+  - *Internal design/code audits*: Discard misunderstandings caused by missing context (information asymmetry); absorb genuine structural flaws or `Fail-Open` gaps.
+  - *Public writing/docs audits*: First-time readers share that same information asymmetry—treat an outside model's confusion as a signal of missing reader context.
 
 ---
 
-## 제5장. 보안 집행 · 클라우드/Git 병행 · 마감 점검 루틴
+## Chapter 5. Security Enforcement · Cloud/Git Hygiene · Session Close
 
-1. **간접 인젝션 3중 결합 방어**: 텍스트 지침 단독 한계를 보완하기 위해 ① 파일 쓰기·터미널·외부 전송 도구 승인 게이트 활성화, ② 인증키·민감정보의 에이전트 접근 밖(`.env` 등) 분리, ③ 오염 격리소(`_Quarantine/`)의 에이전트 인덱싱 물리 제외(`.gitignore`, `.cursorignore` 등 또는 볼트 외부 분리)를 결합한다.
-2. **영구 삭제 회피 및 클라우드+Git 병행 수칙**:
-   - 파일 정리는 영구 삭제 대신 OS 휴지통 이동 또는 `Archive` 보관을 기본으로 한다.
-   - 클라우드 동기화(OneDrive 등) 폴더 안에서 Git을 병행할 때는 `.git` 손상 방지를 위해 **동기화 100% 완료(녹색 체크) 확인 후 단일 기기에서 커밋·푸시**하며, 창 상태 노이즈(`.obsidian/workspace*.json`), 대용량 바이너리(`*.pdf`, `*.epub` 등), 세금·정산 문서는 `.gitignore`로 제외한다.
-3. **세션 마감 점검 루틴**: 작업 종료 시 `git status / git diff`, `[결정론적 검증기]` 실행, 동기화 충돌 복사본(`*-PC이름.md`) 스캔으로 보호 구역 무결성을 사후 확인한다.
+1. **Three-Layer Defense Against Indirect Injection**: Pair text rules with ① tool approval / pre-execution hooks, ② secrets stored outside agent scope (`.env` excluded), and ③ `_Quarantine/` excluded from agent indexing (`.gitignore`, etc.).
+2. **Safe Cleanup & Cloud + Git Hygiene**:
+   - Prefer OS Recycle Bin or `99_ARCHIVE/` over permanent deletion.
+   - When combining Git with cloud sync (OneDrive/Dropbox/iCloud), wait for sync completion before committing/pushing from one machine at a time, and keep editor window noise (`.obsidian/workspace*.json`) and large binaries in `.gitignore`.
+3. **Session Close Routine**: Run `git status`, `git diff`, and `tools/check-constitution.ps1 -Quiet -WithDiff` to confirm protected zones remain untouched and conflict copies are zero.

@@ -7,7 +7,7 @@
 
 옵시디언 폴더에서 **`LLM Wiki`나 바이브 코딩**으로 로컬 AI와 오래 협업하다 보면, 에이전트가 중요한 기준 문서를 슬쩍 덮어쓰거나 초기 제약이 희석됩니다. **`judgment-vault`**는 평범한 마크다운 폴더 위에 **3단 권한 구조 · 무설치 사전 물리 차단 훅 · 0-토큰 검증기**를 얹어 나만의 **살아 있는 작은 세계관(`Living Canon`)**을 보호합니다.
 
-본 저장소는 YL Khim의 단행본 ***Building a Living Canon: From Scattered Notes to Finished Work with AI***(부록 C)에서 안내하는 공개 스타터 저장소입니다.
+본 저장소는 YL Khim의 단행본 [***Building a Living Canon: From Scattered Notes to Finished Work with AI***](https://www.amazon.com/dp/B0HV47C2Y7)(부록 C)에서 안내하는 공개 스타터 저장소입니다. *(글로벌 호환성을 위해 내부 스타터 템플릿과 헌법 파일은 영문으로 표준화되어 있으며, 본 문서에서 한국어 가이드를 제공합니다.)*
 
 | 구분 | 기존 메모 / 바이브 코딩 폴더 | **judgment-vault (`Living Canon` 스타터)** |
 | :--- | :--- | :--- |
@@ -21,7 +21,7 @@
 
 ### A. 이 저장소로 바로 시작하기 *(권장 — 무설치 물리 차단 훅·검증기 포함)*
 1. **폴더 열기**: 이 폴더(`judgment-vault`)를 **Obsidian**에서 볼트로 열고, 동시에 로컬 AI 에이전트(Antigravity · Claude Code · Cursor 등)의 작업 폴더로 엽니다.
-2. **헌법 폴더는 그대로 두세요**: `_Constitution/` 안에 3층 헌법 원전이 들어 있으며, 평소에는 루트의 `AGENTS.md`(23줄)만 자동 로드됩니다.
+2. **헌법 폴더는 그대로 두세요**: `_Constitution/` 안에 3층 헌법 원전이 들어 있으며, 평소에는 루트의 `AGENTS.md`(~25줄)만 자동 로드됩니다.
 3. **딱 3곳만 먼저 채우세요**:
    - [00_HOME/Home.md](./00_HOME/Home.md) — 내 프로젝트 목표 3줄과 첫 시제품 목표일 작성
    - `02_SOURCES/` 폴더 *(안내: [02_SOURCES/README.md](./02_SOURCES/README.md))* — 참고 자료·내 날것의 메모 투입 *(AI Read-Only)*
@@ -41,7 +41,7 @@
 
 ```text
 judgment-vault/
-├── AGENTS.md (+ CLAUDE.md)         # [Ask] 23줄 진입 어댑터 (수정 시 명시 승인)
+├── AGENTS.md (+ CLAUDE.md)         # [Ask] ~25줄 진입 어댑터 (수정 시 명시 승인)
 ├── .gitignore                      # [RO]  _Quarantine/, .env 등 제외
 ├── .agents/                        # [RO]  무설치 PreToolUse 물리 차단 훅 (hooks.json · guard-pretool.ps1)
 ├── .claude/                        # [RO]  Claude Code 권한 차단 설정 (settings.json)
@@ -90,6 +90,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "tools\check-constitution.ps
 
 - **저장소 라이선스**: 본 스타터 저장소(템플릿·폴더 골격·PowerShell 스크립트)는 [MIT License](./LICENSE)로 공개됩니다.
 - **동반 단행본** *(All Rights Reserved — MIT 라이선스는 본 저장소에만 적용되며 단행본 본문에는 적용되지 않습니다)*:
-  - ***Building a Living Canon: From Scattered Notes to Finished Work with AI*** (YL Khim, 2026)
+  - [***Building a Living Canon: From Scattered Notes to Finished Work with AI***](https://www.amazon.com/dp/B0HV47C2Y7) (YL Khim, 2026) · 영문 Kindle *(무료 프로모션: 2026-12-08 ~ 12-10 PST / 한국시간 12-08 17:00 ~ 12-11 16:59)*
   - ***Judgment Computing — What Computers Execute After AI*** (YL Khim, 2026) · [공개 개념 선언문](https://github.com/kocean-dev/judgment-computing)
   - ***The Delta of Thought: Thoughts Fade, Changes Remain*** (YL Khim, 2026)
