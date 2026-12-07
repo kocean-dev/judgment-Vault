@@ -1,0 +1,17 @@
+{
+  "judgment-vault-guard": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file|run_command|write_to_file|replace_file_content|multi_replace_file_content",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \".agents/guard-pretool.ps1\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

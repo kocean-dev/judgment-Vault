@@ -1,0 +1,36 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(./_Constitution/**)",
+      "Write(./_Constitution/**)",
+      "Edit(./02_SOURCES/**)",
+      "Write(./02_SOURCES/**)",
+      "Edit(./99_ARCHIVE/**)",
+      "Write(./99_ARCHIVE/**)",
+      "Read(./_Quarantine/**)",
+      "Edit(./_Quarantine/**)",
+      "Write(./_Quarantine/**)",
+      "Edit(./.agents/**)",
+      "Write(./.agents/**)",
+      "Edit(./.claude/**)",
+      "Write(./.claude/**)",
+      "Edit(./tools/**)",
+      "Write(./tools/**)",
+      "Edit(./.gitignore)",
+      "Write(./.gitignore)",
+      "Bash(rm -rf *)",
+      "Bash(git reset --hard*)",
+      "Bash(git clean -f*)",
+      "Bash(git push --force*)",
+      "Bash(git push -f *)"
+    ],
+    "ask": [
+      "Edit(./01_CANON/**)",
+      "Write(./01_CANON/**)",
+      "Edit(./AGENTS.md)",
+      "Write(./AGENTS.md)",
+      "Edit(./CLAUDE.md)",
+      "Write(./CLAUDE.md)"
+    ]
+  }
+}
