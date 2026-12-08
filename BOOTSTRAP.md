@@ -1,7 +1,7 @@
 # BOOTSTRAP.md — One-Shot AI Auto-Setup Prompt (`judgment-vault` v1.1)
 
 > **Purpose**: Generate a clean **5-folder Living Canon Markdown skeleton** from an empty folder in ~1 minute to prevent AI unauthorized overwrites and context rot in `LLM Wiki` or vibe-coding workflows.  
-> **Note**: This prompt creates the **document governance layer (`Soft Policy`)** only. To enable pre-execution physical block hooks (`.agents/`, `.claude/`) and the 0-token verifier (`tools/`), clone the `judgment-vault` repository or copy those three folders into your vault.  
+> **Note**: This prompt creates the **document governance layer (`Soft Policy`)** only. To enable deterministic pre-execution guard hooks (`.agents/`, `.claude/`, hook-level enforcement) and the 0-token verifier (`tools/`), clone the `judgment-vault` repository or copy those three folders into your vault.  
 > **How to use**: Open an empty folder in your local AI agent (Antigravity, Claude Code, Cursor, etc.), then copy and paste everything between `---[PROMPT START]---` and `---[PROMPT END]---`.
 
 ---[PROMPT START]---
