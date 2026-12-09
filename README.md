@@ -34,6 +34,7 @@ judgment-vault/
 ├── 02_SOURCES/                     # [RO]  External references & raw human notes inbox
 ├── 03_WORKBENCH/                   # [RW]  AI free-writing workbench (_Drafts/ · Outputs/ · DRIFT_LOG.md)
 ├── 99_ARCHIVE/                     # [RO]  Completed / frozen immutable archive (OS read-only recommended)
+├── templates/ko/                   # [Opt] Korean starter templates (AGENTS · CONSTITUTION · OPERATIONS · LOCAL_POLICY; optional copy)
 └── tools/                          # [RO]  check-constitution.ps1 (0-token verify) · test-guard.ps1 (demo)
 ```
 

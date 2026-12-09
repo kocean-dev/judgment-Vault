@@ -7,7 +7,7 @@
 
 대부분의 에이전트 하네스와 샌드박스는 **도구 수준 권한**(에이전트가 어떤 명령이나 경로에 접근할 수 있는가)에 집중합니다. 하지만 옵시디언, **`LLM Wiki`**, **바이브 코딩**을 몇 주 이상 이어 가다 보면, 기술적으로 허용된 쓰기(`allowed write`) 안에서 참고 자료·승인된 기준 결정·임시 초안의 경계가 무너집니다. **`judgment-vault`**는 평범한 마크다운 폴더 위에 **3단 권한 구역 · 역순 결정 원장(`ADR`) · 결정론적 사전 차단 어댑터** *(OS 커널 샌드박스가 아닌 훅 레벨 집행)* **· 0-토큰 독립 감사 스크립트**를 얹어 프로젝트의 결정과 기준선(**Living Canon**)을 보호합니다.
 
-*(글로벌 호환성을 위해 내부 스타터 템플릿과 헌법 파일은 영문으로 표준화되어 있으며, 본 문서에서 한국어 가이드를 제공합니다.)*
+*(글로벌 호환성을 위해 루트·`_Constitution/` 기본 원전은 영문으로 표준화되어 있으며, 바로 복사해 쓸 수 있는 **한국어 기초 템플릿 4종**은 [`templates/ko/`](./templates/ko/) 폴더에 별도 제공합니다.)*
 
 | 구분 | 기존 메모 / 바이브 코딩 폴더 | **judgment-vault (결정 거버넌스 스타터)** |
 | :--- | :--- | :--- |
@@ -36,6 +36,7 @@ judgment-vault/
 ├── 02_SOURCES/                     # [RO]  외부 참고 자료·인간 날것 메모 투입구
 ├── 03_WORKBENCH/                   # [RW]  AI 자유 작업대 (_Drafts/ · Outputs/ · DRIFT_LOG.md)
 ├── 99_ARCHIVE/                     # [RO]  완료·동결 불변 보관소 (OS 읽기 전용 권장)
+├── templates/ko/                   # [Opt] 한국어 기초 템플릿 4종 (AGENTS · CONSTITUTION · OPERATIONS · LOCAL_POLICY; 선택 복사용)
 └── tools/                          # [RO]  check-constitution.ps1 (0-토큰 감사) · test-guard.ps1 (10초 데모)
 ```
 
@@ -90,6 +91,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "tools\check-constitution.ps
 
 > **빈 폴더에서 4개 파일(`Level 1`)이나 마크다운 뼈대만 먼저 만들고 싶다면?**  
 > [BOOTSTRAP.md](./BOOTSTRAP.md) 프롬프트를 복사해 AI에게 붙여넣으세요. *(단, `BOOTSTRAP.md`는 문서 뼈대만 생성하므로 결정론적 사전 차단 훅·0-토큰 감사를 쓰려면 이 저장소의 `.agents/`, `.claude/`, `tools/` 폴더를 함께 복사하세요.)*
+
+> **한국어 헌법·로컬 정책 기초 문구로 교체해 쓰고 싶다면? (`templates/ko/` · 영문 `v2.1`/`v1.1` 1:1 대응)**  
+> 아래 4개 파일을 지정 위치에 복사해 덮어쓴 뒤 사용하세요 *(내부 상대 링크는 대상 위치에 복사한 뒤 정상 동작합니다)*:  
+> [AGENTS.md](./templates/ko/AGENTS.md) → 루트 `AGENTS.md` · [CONSTITUTION.md](./templates/ko/CONSTITUTION.md) → `_Constitution/Global/CONSTITUTION.md` · [OPERATIONS.md](./templates/ko/OPERATIONS.md) → `_Constitution/Global/OPERATIONS.md` · [LOCAL_POLICY.md](./templates/ko/LOCAL_POLICY.md) → `_Constitution/LOCAL_POLICY.md`
 
 ---
 
