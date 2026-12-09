@@ -44,7 +44,7 @@ judgment-vault/
 
 ## 2. 10초 결정론적 사전 차단 데모 & 0-토큰 독립 감사
 
-> **적용 범위 안내**: 이 키트는 **프로젝트 정책(`Policy`)**(Living Canon · 역순 ADR · 3단 권한 구역), **집행 메커니즘(`Mechanism`)**(교체 가능한 훅/하네스/OS 제어 계층), **독립 0-토큰 감사(`Audit`)**(`tools/check-constitution.ps1`)를 분리합니다. 이상적으로는 정책과 집행이 AI 모델 상위 계층(하네스·런타임·OS 제어 계층)에 위치해야 하며, 현재 동봉된 가드는 **OS 커널 샌드박스가 아닌 현실적 훅 레벨 참조 어댑터**입니다. 5폴더 구조·3층 헌법·`.claude/settings.json`은 모든 OS에서 동작하며, `.agents/hooks.json`(Google Antigravity 도구명 기준, 타 에이전트 매핑 가능)과 `tools/*.ps1`은 현재 Windows PowerShell 기준입니다.
+> **적용 범위 안내**: 이 키트는 **프로젝트 정책(`Policy`)**(Living Canon · 역순 ADR · 3단 권한 구역), **집행 메커니즘(`Mechanism`)**(교체 가능한 훅/하네스/OS 제어 계층), **독립 0-토큰 감사(`Audit`)**(`tools/check-constitution.ps1`)를 분리합니다. 이상적으로는 정책과 집행이 AI 모델 상위 계층(하네스·런타임·OS 제어 계층)에 위치해야 하며, 현재 동봉된 가드는 **OS 커널 샌드박스가 아닌 현실적 훅 레벨 참조 어댑터**입니다. **macOS · Linux 사용자도 5폴더 구조·3층 헌법·Claude Code 권한 규칙(`.claude/settings.json`)은 PowerShell 없이 즉시 그대로 동작합니다.** (`.agents/hooks.json`과 `tools/*.ps1`만 현재 Windows PowerShell 기준입니다.)
 
 ```powershell
 # 1) 10초 결정론적 사전 차단 데모 (15개 공격·정상 시나리오)
@@ -76,10 +76,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "tools\check-constitution.ps
 
 ## 3. 5분 시작 가이드
 
-### A. 이 저장소로 바로 시작하기 *(권장 — 사전 차단 훅·0-토큰 감사 포함)*
-1. **폴더 열기**: 이 폴더(`judgment-vault`)를 **Obsidian**에서 볼트로 열고, 동시에 로컬 AI 에이전트(Google Antigravity · Claude Code · Cursor 등)의 작업 폴더로 엽니다. 별도 Obsidian 커뮤니티 플러그인은 필요하지 않습니다.
-2. **헌법 폴더는 그대로 두세요**: `_Constitution/` 안에 3층 헌법 원전이 들어 있으며, 평소에는 루트의 `AGENTS.md`(~25줄)만 자동 로드됩니다.
-3. **딱 3곳만 먼저 채우세요**:
+### A. 이 저장소로 바로 시작하기 *(권장 — 사전 차단 어댑터·0-토큰 감사 포함)*
+1. **내 PC로 저장소 받기**: 터미널에서 `git clone https://github.com/kocean-dev/judgment-vault.git`을 실행하거나, GitHub 저장소 우측 상단 초록색 **`<> Code` → `Download ZIP`**을 눌러 압축을 풉니다.
+2. **폴더 열기**: 내려받은 `judgment-vault` 폴더를 **Obsidian**에서 볼트로 열고, 동시에 로컬 AI 에이전트(Google Antigravity · Claude Code · Cursor 등)의 작업 폴더로 엽니다. *(별도 Obsidian 커뮤니티 플러그인 불필요 · **macOS/Linux Claude Code**에서도 `.claude/settings.json` 3단 권한이 즉시 작동합니다.)*
+3. **헌법 폴더는 그대로 두세요**: `_Constitution/` 안에 3층 헌법 원전이 들어 있으며, 평소에는 루트의 `AGENTS.md`(~25줄)만 자동 로드됩니다. 한국어 스위치(`"재확인"` · `"ADR"`)로 바로 쓰려면 아래 `templates/ko/` 4개 파일을 먼저 덮어쓰세요.
+4. **딱 3곳만 먼저 채우세요**:
    - [00_HOME/Home.md](./00_HOME/Home.md) — 내 프로젝트 목표 3줄과 첫 시제품 목표일 작성
    - `02_SOURCES/` 폴더 *(안내: [02_SOURCES/README.md](./02_SOURCES/README.md))* — 참고 자료·내 날것의 메모 투입 *(AI Read-Only)*
    - AI에게 *"`02_SOURCES/` 자료를 읽고 `03_WORKBENCH/_Drafts/`에 초안을 써 줘"*라고 첫 작업 지시
@@ -89,8 +90,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "tools\check-constitution.ps
 2. **기준 추출**: AI에게 *"`02_SOURCES/_migrated_.../`를 읽고 유효한 기준만 추려 `03_WORKBENCH/_Drafts/`에 초안을 써 줘"*라고 지시합니다.
 3. **승인·반영**: 초안을 검토해 승인한 뒤 `01_CANON/<프로젝트명>/01_core-canon.md`에 반영하고 전용 `adr-<프로젝트명>.md`에 첫 기준선(`P-001`)을 기록합니다.
 
-> **빈 폴더에서 4개 파일(`Level 1`)이나 마크다운 뼈대만 먼저 만들고 싶다면?**  
-> [BOOTSTRAP.md](./BOOTSTRAP.md) 프롬프트를 복사해 AI에게 붙여넣으세요. *(단, `BOOTSTRAP.md`는 문서 뼈대만 생성하므로 결정론적 사전 차단 훅·0-토큰 감사를 쓰려면 이 저장소의 `.agents/`, `.claude/`, `tools/` 폴더를 함께 복사하세요.)*
+> **빈 폴더에서 4개 파일(`Level 1`)이나 마크다운 뼈대만 1분 만에 한국어로 생성하고 싶다면?**  
+> **[BOOTSTRAP.ko.md](./BOOTSTRAP.ko.md)** *(영문판: [BOOTSTRAP.md](./BOOTSTRAP.md))* 프롬프트를 복사해 AI에게 붙여넣으세요. *(단, 부트스트랩 프롬프트는 문서 뼈대만 생성하므로 결정론적 사전 차단 훅·0-토큰 감사를 쓰려면 이 저장소의 `.agents/`, `.claude/`, `tools/` 폴더를 함께 복사하세요.)*
 
 > **한국어 헌법·로컬 정책 기초 문구로 교체해 쓰고 싶다면? (`templates/ko/` · 영문 `v2.1`/`v1.1` 1:1 대응)**  
 > 아래 4개 파일을 지정 위치에 복사해 덮어쓴 뒤 사용하세요 *(내부 상대 링크는 대상 위치에 복사한 뒤 정상 동작합니다)*:  

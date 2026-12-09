@@ -5,7 +5,7 @@
 
 ## 1. 볼트 바인딩 슬롯 (폴더명 변경 시 여기와 `LOCAL_POLICY.md`만 동기화)
 - **영구·원본 읽기 전용 (`🔒` AI 수정 절대 금지):** `_Constitution/`, `02_SOURCES/`(Tier-2 외부 근거 · Tier-3a 인간 원본 메모), `99_ARCHIVE/`(완료·동결 보관소), `.agents/`, `.claude/`, `tools/` 및 이 볼트 외부의 모든 경로.
-- **조건부 읽기 전용 (`🛡️` 인간 승인 + ADR 필수):** `01_CANON/`(Tier-1 살아 있는 세계관 기준 문서 `SSOT` — 본문 직접 덮어쓰기 금지; `03_WORKBENCH/` 초안 검토 → 명시적 인간 승인 → `adr-*.md` 기록 후 반영; **예외:** `01_CANON/**/adr-*.md`는 2단계 추가 전용(`Append-Only`) 갱신 허용).
+- **조건부 읽기 전용 (`🛡️` 인간 승인 + ADR 필수):** `01_CANON/`(Tier-1 살아있는 정본(`Living Canon`) 기준 문서 `SSOT` — 본문 직접 덮어쓰기 금지; `03_WORKBENCH/` 초안 검토 → 명시적 인간 승인 → `adr-*.md` 기록 후 반영; **예외:** `01_CANON/**/adr-*.md`는 2단계 추가 전용(`Append-Only`) 갱신 허용).
 - **결정 원장 & 기각 묘지 (`📜` ADR):** `01_CANON/<프로젝트>/adr-<프로젝트>.md`(프로젝트 결정) · `00_HOME/adr-vault-system.md`(볼트 구조·개헌) *(착수 전 상단 `~200줄` 선독)*.
 - **AI 자유 작업 구역 (`✏️`):** `03_WORKBENCH/`(`_Drafts/` Tier-3b AI 초안 · `Outputs/` 컴파일 산출물 · `DRIFT_LOG.md`), 및 2단계 선언 후 `00_HOME/`·`adr-*.md` 갱신.
 - **격리 구역 & 0-토큰 검증기:** `_Quarantine/`(`.gitignore` 제외) / `powershell -NoProfile -ExecutionPolicy Bypass -File "tools\check-constitution.ps1" -Quiet -WithDiff`
