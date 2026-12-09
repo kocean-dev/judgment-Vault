@@ -5,6 +5,8 @@
 > **A Minimal Decision-Governance Starter Kit for Long-Running AI Markdown Projects**  
 > 5-Folder Living Canon Skeleton v1.1 · Reverse-Chronological ADRs · Claude Code Rules + Zero-Install PreToolUse Guard (PowerShell) + 0-Token Verifier
 
+This kit is **not** for casual note-taking (PKM). It is built for **goal-driven, multi-week projects** (solo apps, books, research reports, business specs) where you brainstorm and design with AI, promote only human-approved decisions into a **Living Canon**, and compile finished deliverables from that baseline.
+
 Most agent harnesses and sandboxes focus on **tool-level permissions** (which commands or paths an agent may touch). On multi-week Obsidian, **`LLM Wiki`**, or **vibe coding** projects, technically allowed writes still blur the line between reference sources, approved baseline decisions, and scratch drafts. **`judgment-vault`** adds a lightweight **decision-governance layer** on top of plain Markdown folders: three permission zones, reverse-chronological decision ledgers (ADRs), deterministic pre-execution guard adapters *(hook-level enforcement, not an OS sandbox)*, and a zero-token verifier.
 
 | Aspect | Typical Notes / Vibe Coding Folder | **judgment-vault (Decision-Governance Starter)** |
@@ -42,7 +44,7 @@ judgment-vault/
 
 ## 2. 10-Second Deterministic Pre-Execution Guard Demo & Zero-Token Check
 
-> **Scope note**: This kit separates **project-level policy** (Living Canon, reverse-chronological ADRs, 3 permission zones), **enforcement mechanism** (replaceable hook/harness/OS control layer), and **independent 0-token audit** (`tools/check-constitution.ps1`). Ideally, policy and enforcement sit above the AI runtime (whether in a harness, runtime, or OS-level control layer). Today, the bundled guard is a pragmatic **hook-level reference adapter, not an OS kernel sandbox**. The 5-folder layout and layered Markdown rules work on any OS or agent; `CLAUDE.md` and `.claude/settings.json` are bundled per the official Claude Code spec (expected to be compatible, not yet live-tested by the author). The author's tested environment is **Windows + Google Antigravity + PowerShell** (`.agents/hooks.json` and `tools/*.ps1`).
+> **Scope note**: This kit separates **project-level policy** (Living Canon, reverse-chronological ADRs, 3 permission zones), **enforcement mechanism** (replaceable hook/harness/OS control layer), and **independent 0-token audit** (`tools/check-constitution.ps1`). Ideally, both policy and enforcement sit above individual AI models and apps, while **project policy stays decoupled from any specific harness or execution tool**. Today, the bundled guard is a pragmatic **hook-level reference adapter, not an OS kernel sandbox**. The 5-folder layout and layered Markdown rules work on any OS or agent; `CLAUDE.md` and `.claude/settings.json` are bundled per the official Claude Code spec (expected to be compatible, not yet live-tested by the author). The author's tested environment is **Windows + Google Antigravity + PowerShell** (`.agents/hooks.json` and `tools/*.ps1`).
 
 ```powershell
 # 1) 10-second deterministic pre-execution guard demo (15 attack & normal scenarios)
