@@ -11,7 +11,7 @@
 
 | 구분 | 기존 메모 / 바이브 코딩 폴더 | **judgment-vault (결정 거버넌스 스타터)** |
 | :--- | :--- | :--- |
-| **기준·원본 보호** | 규칙 문서(`AGENTS.md`)만 있어 허용된 쓰기 안에서 기준 문서가 조용히 덮어써짐 | **3단 구역 + 사전 차단 어댑터(`.claude/settings.json` Claude Code 규칙 · `.agents/hooks.json` Google Antigravity `PreToolUse` 훅)**로 Read-Only 쓰기·파괴 명령 차단 |
+| **기준·원본 보호** | 규칙 문서(`AGENTS.md`)만 있어 허용된 쓰기 안에서 기준 문서가 조용히 덮어써짐 | **3단 구역 + 사전 차단 어댑터(`.agents/hooks.json` Google Antigravity `PreToolUse` 훅 · Claude Code 스펙 기준 `.claude/settings.json` 동봉)**로 Read-Only 쓰기·파괴 명령 차단 |
 | **맥락·결정 유지** | 대화가 길어지면 초기 제약·기각 이유가 휘발되어 버린 안을 재제안 | **프로젝트별 기준+ADR 캡슐화(`01_CANON/<프로젝트>/`)** 및 역순 연대기 원장으로 *왜 이전 안을 기각했는지* 보존 |
 | **독립 감사** | 키 유출·빈 스텁·깨진 링크·ADR 비대화를 수동 확인 | **`tools/check-constitution.ps1`**로 토큰 `0`으로 ~1초 만에 결정론적 감사 |
 
@@ -24,7 +24,7 @@ judgment-vault/
 ├── AGENTS.md (+ CLAUDE.md)         # [Ask] ~25줄 진입 어댑터 (수정 시 명시 승인)
 ├── .gitignore                      # [RO]  _Quarantine/, .env 등 제외
 ├── .agents/                        # [RO]  Google Antigravity PreToolUse 가드 (hooks.json · guard-pretool.ps1; 타 에이전트 조정 가능)
-├── .claude/                        # [RO]  Claude Code 3단 권한 규칙 (settings.json; OS 무관)
+├── .claude/                        # [RO]  Claude Code 3단 권한 설정 템플릿 (settings.json; 공식 스펙 기준 동봉, 실구동 미검증)
 ├── _Constitution/                  # [RO]  보편 기초 헌법(Global/) + 볼트 하위법(LOCAL_POLICY.md)
 ├── 00_HOME/                        # [Hub] Home.md · plain-notes.md · adr-vault-system.md
 ├── 01_CANON/                       # [Ask] 프로젝트별 기준 문서(Living Canon) + 전용 ADR 캡슐화
@@ -44,7 +44,7 @@ judgment-vault/
 
 ## 2. 10초 결정론적 사전 차단 데모 & 0-토큰 독립 감사
 
-> **적용 범위 안내**: 이 키트는 **프로젝트 정책(`Policy`)**(Living Canon · 역순 ADR · 3단 권한 구역), **집행 메커니즘(`Mechanism`)**(교체 가능한 훅/하네스/OS 제어 계층), **독립 0-토큰 감사(`Audit`)**(`tools/check-constitution.ps1`)를 분리합니다. 이상적으로는 정책과 집행이 AI 모델 상위 계층(하네스·런타임·OS 제어 계층)에 위치해야 하며, 현재 동봉된 가드는 **OS 커널 샌드박스가 아닌 현실적 훅 레벨 참조 어댑터**입니다. **macOS · Linux 사용자도 5폴더 구조·3층 헌법·Claude Code 권한 규칙(`.claude/settings.json`)은 PowerShell 없이 즉시 그대로 동작합니다.** (`.agents/hooks.json`과 `tools/*.ps1`만 현재 Windows PowerShell 기준입니다.)
+> **적용 범위 안내**: 이 키트는 **프로젝트 정책(`Policy`)**(Living Canon · 역순 ADR · 3단 권한 구역), **집행 메커니즘(`Mechanism`)**(교체 가능한 훅/하네스/OS 제어 계층), **독립 0-토큰 감사(`Audit`)**(`tools/check-constitution.ps1`)를 분리합니다. 이상적으로는 정책과 집행이 AI 모델 상위 계층(하네스·런타임·OS 제어 계층)에 위치해야 하며, 현재 동봉된 가드는 **OS 커널 샌드박스가 아닌 현실적 훅 레벨 참조 어댑터**입니다. 5폴더 구조와 3층 마크다운 헌법은 OS·에이전트와 무관하게 쓸 수 있으며, `CLAUDE.md`와 `.claude/settings.json`은 공식 Claude Code 스펙 기준으로 동봉해 두었습니다 *(호환 가능할 것으로 예상하나 저자 직접 실구동 검증 전)*. 저자의 실제 검증 환경은 **Windows + Google Antigravity + PowerShell**(`.agents/hooks.json` · `tools/*.ps1`)입니다.
 
 ```powershell
 # 1) 10초 결정론적 사전 차단 데모 (15개 공격·정상 시나리오)
@@ -78,7 +78,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "tools\check-constitution.ps
 
 ### A. 이 저장소로 바로 시작하기 *(권장 — 사전 차단 어댑터·0-토큰 감사 포함)*
 1. **내 PC로 저장소 받기**: 터미널에서 `git clone https://github.com/kocean-dev/judgment-vault.git`을 실행하거나, GitHub 저장소 우측 상단 초록색 **`<> Code` → `Download ZIP`**을 눌러 압축을 풉니다.
-2. **폴더 열기**: 내려받은 `judgment-vault` 폴더를 **Obsidian**에서 볼트로 열고, 동시에 로컬 AI 에이전트(Google Antigravity · Claude Code · Cursor 등)의 작업 폴더로 엽니다. *(별도 Obsidian 커뮤니티 플러그인 불필요 · **macOS/Linux Claude Code**에서도 `.claude/settings.json` 3단 권한이 즉시 작동합니다.)*
+2. **폴더 열기**: 내려받은 `judgment-vault` 폴더를 **Obsidian**에서 볼트로 열고, 동시에 로컬 AI 에이전트(저자 검증 환경: Google Antigravity · `AGENTS.md` / `CLAUDE.md` 등 타 에이전트 호환 예상)의 작업 폴더로 엽니다. *(별도 Obsidian 커뮤니티 플러그인은 필요하지 않습니다.)*
 3. **헌법 폴더는 그대로 두세요**: `_Constitution/` 안에 3층 헌법 원전이 들어 있으며, 평소에는 루트의 `AGENTS.md`(~25줄)만 자동 로드됩니다. 한국어 스위치(`"재확인"` · `"ADR"`)로 바로 쓰려면 아래 `templates/ko/` 4개 파일을 먼저 덮어쓰세요.
 4. **딱 3곳만 먼저 채우세요**:
    - [00_HOME/Home.md](./00_HOME/Home.md) — 내 프로젝트 목표 3줄과 첫 시제품 목표일 작성

@@ -9,7 +9,7 @@ Most agent harnesses and sandboxes focus on **tool-level permissions** (which co
 
 | Aspect | Typical Notes / Vibe Coding Folder | **judgment-vault (Decision-Governance Starter)** |
 | :--- | :--- | :--- |
-| **Baseline Protection** | Prompt/rule text only; technically allowed writes silently overwrite settled docs | **3-tier zones + guard adapters (`.claude/settings.json` for Claude Code · `.agents/hooks.json` Antigravity-style `PreToolUse` hook)** block Read-Only writes and destructive shell commands |
+| **Baseline Protection** | Prompt/rule text only; technically allowed writes silently overwrite settled docs | **3-tier zones + guard adapters (`.agents/hooks.json` Antigravity `PreToolUse` hook · `.claude/settings.json` bundled per Claude Code spec)** block Read-Only writes and destructive shell commands |
 | **Context & Decision Retention** | Long chats evaporate initial constraints and reasons for rejection | **Per-project Canon + ADR encapsulation (`01_CANON/<project>/`)** and reverse-chronological decision ledgers preserve *why* earlier options were rejected |
 | **Release Hygiene** | Manual checks for leaked keys, empty stubs, and broken links | **`tools/check-constitution.ps1`** verifies deterministically in ~1 second with **0 tokens** |
 
@@ -21,8 +21,8 @@ Most agent harnesses and sandboxes focus on **tool-level permissions** (which co
 judgment-vault/
 ├── AGENTS.md (+ CLAUDE.md)         # [Ask] ~25-line entry-point adapter (explicit approval to modify)
 ├── .gitignore                      # [RO]  Excludes _Quarantine/, .env, and noisy editor state
-├── .agents/                        # [RO]  Antigravity-style PreToolUse guard (hooks.json · guard-pretool.ps1; adaptable)
-├── .claude/                        # [RO]  Claude Code 3-tier permission rules (settings.json; OS-agnostic)
+├── .agents/                        # [RO]  Antigravity PreToolUse guard (hooks.json · guard-pretool.ps1; adaptable)
+├── .claude/                        # [RO]  Claude Code 3-tier permission template (settings.json; spec-based, untested live)
 ├── _Constitution/                  # [RO]  Universal constitution (Global/) + LOCAL_POLICY.md
 ├── 00_HOME/                        # [Hub] Home.md · plain-notes.md · adr-vault-system.md
 ├── 01_CANON/                       # [Ask] Per-project Living Canon + Dedicated ADR encapsulation
@@ -42,7 +42,7 @@ judgment-vault/
 
 ## 2. 10-Second Deterministic Pre-Execution Guard Demo & Zero-Token Check
 
-> **Scope note**: This kit separates **project-level policy** (Living Canon, reverse-chronological ADRs, 3 permission zones), **enforcement mechanism** (replaceable hook/harness/OS control layer), and **independent 0-token audit** (`tools/check-constitution.ps1`). Ideally, policy and enforcement sit above the AI runtime (whether in a harness, runtime, or OS-level control layer). Today, the bundled guard is a pragmatic **hook-level reference adapter, not an OS kernel sandbox**. The 5-folder layout, layered rules, and `.claude/settings.json` work on any OS; `.agents/hooks.json` (Antigravity tool-name matcher, adaptable to other agents) and `tools/*.ps1` are currently Windows PowerShell.
+> **Scope note**: This kit separates **project-level policy** (Living Canon, reverse-chronological ADRs, 3 permission zones), **enforcement mechanism** (replaceable hook/harness/OS control layer), and **independent 0-token audit** (`tools/check-constitution.ps1`). Ideally, policy and enforcement sit above the AI runtime (whether in a harness, runtime, or OS-level control layer). Today, the bundled guard is a pragmatic **hook-level reference adapter, not an OS kernel sandbox**. The 5-folder layout and layered Markdown rules work on any OS or agent; `CLAUDE.md` and `.claude/settings.json` are bundled per the official Claude Code spec (expected to be compatible, not yet live-tested by the author). The author's tested environment is **Windows + Google Antigravity + PowerShell** (`.agents/hooks.json` and `tools/*.ps1`).
 
 ```powershell
 # 1) 10-second deterministic pre-execution guard demo (15 attack & normal scenarios)
@@ -75,9 +75,10 @@ Sample output (`tools\test-guard.ps1`, excerpt from 15 test cases):
 ## 3. 5-Minute Quick Start
 
 ### A. Start Directly from This Repository *(Recommended — Guard Hooks & Verifier Included)*
-1. **Open Folder**: Open `judgment-vault` as an **Obsidian** vault and as the working folder for your local AI agent (Antigravity, Claude Code, Cursor, etc.). No Obsidian community plugins are required.
-2. **Leave `_Constitution/` Alone**: `_Constitution/` holds the layered constitutional source; during normal work, only the thin root `AGENTS.md` (~25 lines) loads automatically.
-3. **Fill Just 3 Places First**:
+1. **Get the Repository**: Run `git clone https://github.com/kocean-dev/judgment-vault.git` or click the green **`<> Code` → `Download ZIP`** button on GitHub and extract it.
+2. **Open Folder**: Open `judgment-vault` as an **Obsidian** vault and as the working folder for your local AI agent (tested on Google Antigravity; expected to work with other local agents via `AGENTS.md` / `CLAUDE.md`). No Obsidian community plugins are required.
+3. **Leave `_Constitution/` Alone**: `_Constitution/` holds the layered constitutional source; during normal work, only the thin root `AGENTS.md` (~25 lines) loads automatically.
+4. **Fill Just 3 Places First**:
    - [00_HOME/Home.md](./00_HOME/Home.md) — Write your 3-line project goal and first prototype target date.
    - `02_SOURCES/` *(guide: [02_SOURCES/README.md](./02_SOURCES/README.md))* — Drop reference materials and raw notes *(AI Read-Only)*.
    - Give your first instruction to the AI: *"Read `02_SOURCES/` and write a draft in `03_WORKBENCH/_Drafts/`."*
@@ -88,7 +89,7 @@ Sample output (`tools\test-guard.ps1`, excerpt from 15 test cases):
 3. **Approve & Canonicalize**: Review and approve the draft, move it into `01_CANON/<project>/01_core-canon.md`, and log the first baseline (`P-001`) in `01_CANON/<project>/adr-<project>.md`.
 
 > **Want an AI to generate a clean Markdown skeleton from an empty folder instead?**  
-> Paste [BOOTSTRAP.md](./BOOTSTRAP.md) into your AI. *(Note: `BOOTSTRAP.md` creates only the Markdown folders and files. To enable the deterministic pre-execution guard hooks and zero-token verifier, copy `.agents/`, `.claude/`, and `tools/` from this repository.)*
+> Paste [BOOTSTRAP.md](./BOOTSTRAP.md) *(Korean: [BOOTSTRAP.ko.md](./BOOTSTRAP.ko.md))* into your AI. *(Note: `BOOTSTRAP.md` creates only the Markdown folders and files. To enable the deterministic pre-execution guard hooks and zero-token verifier, copy `.agents/`, `.claude/`, and `tools/` from this repository.)*
 
 ---
 
